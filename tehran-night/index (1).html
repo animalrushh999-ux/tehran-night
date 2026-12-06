@@ -1068,7 +1068,7 @@ const CAR_MODEL={
  29:{load:()=>loadDB(),files:[],ready:()=>dbModel},
  30:{load:()=>loadGTR(),files:[],ready:()=>gtrModel},
  31:{load:()=>loadZL(),files:[],ready:()=>zlModel},
- 0:{load:()=>loadPaykan(),files:["models/PAYKAN_GLB_GZ_B64.js"],ready:()=>paykanModel},1:{load:()=>loadP206(),files:[],ready:()=>p206Model},
+ 0:{load:()=>loadPaykan(),files:["PAYKAN_GLB_GZ_B64.js"],ready:()=>paykanModel},1:{load:()=>loadP206(),files:[],ready:()=>p206Model},
  3:{load:()=>loadJP(),files:[],ready:()=>jpModel}
 };
 function loadScript(src){window.__ms=window.__ms||{};if(window.__ms[src])return window.__ms[src];return window.__ms[src]=new Promise(res=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>res();sc.onerror=()=>{console.error('model file missing',src);if(typeof __mErr==='function')__mErr('فایل مدل',new Error('پیدا نشد: '+src+' ؛ پوشهٔ models باید کنار index.html باشه'));res()};document.head.appendChild(sc)})}
@@ -1770,7 +1770,7 @@ function cjBuild(scene){
     const De=qa(AX,-(.3+Math.max(0,-a)*.6)).multiply(Ds);apply(I.el[i],De,Ds)}};
   A.sync();
   return A}
-loadScript('models/CJ_GLB_GZ_B64.js').then(()=>(async()=>{
+loadScript('CJ_GLB_GZ_B64.js').then(()=>(async()=>{
   if(typeof DecompressionStream==='undefined')throw new Error('DecompressionStream is not supported in this browser');
   const scene=await lamboParse(await lamboDecode(CJ_GLB_GZ_B64));
   const A=cjBuild(scene);A.root.userData.cj=true;
